@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tra cứu cơ sở y tế</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside>
+  <div class="card">
+    <h1>Tra cứu cơ sở y tế</h1>
+    <p>Nhập địa chỉ hoặc bấm thẳng lên bản đồ để thấy các cơ sở y tế quanh bạn. Bấm vào một cơ sở để xem đường đi, phương tiện và thời gian.</p>
+  </div>
+  <div class="card">
+    <h2>Bạn đang ở đâu?</h2>
+    <div class="row"><input id="q" placeholder="Ví dụ: 12 Lê Lợi, Vĩnh Long" aria-label="Địa chỉ"><button id="go">Kiểm tra</button></div>
+    <button class="ghost" id="gps">Dùng vị trí của tôi</button>
+    <div class="row" style="margin-top:12px;align-items:center"><label for="rad" style="font-size:14px;white-space:nowrap">Bán kính tìm</label>
+      <select id="rad"><option value="5">5 km</option><option value="10" selected>10 km</option><option value="20">20 km</option><option value="50">50 km</option><option value="100">100 km</option><option value="200">200 km</option></select></div>
+    <div class="status" id="st">Hoặc bấm thẳng lên bản đồ.</div>
+  </div>
+  <div class="card">
+    <h2>Phương tiện di chuyển</h2>
+    <div class="modes" id="modes"></div>
+  </div>
+  <div class="card detail" id="detail" hidden></div>
+  <div class="card"><h2 id="lt">Cơ sở y tế gần bạn</h2><div id="list"><p>Chưa có dữ liệu. Hãy chọn vị trí của bạn.</p></div></div>
+  <p class="note">Ranh giới 34 tỉnh/thành lấy từ Free-GIS-Data, cơ sở y tế từ OpenStreetMap, đường đi từ OSRM (routing.openstreetmap.de). Tuyến chuyên môn được suy ra từ tên cơ sở nên có thể chưa đầy đủ; hãy gọi điện xác nhận trước khi đến, nhất là ca cấp cứu (115).</p>
+</aside>
+<div id="mapwrap"><div id="map"></div>
+  <div class="legend"><h3>Tuyến cơ sở y tế</h3><div id="lg"></div></div>
+  <div class="legend merge"><h3>Đơn vị hành chính</h3><div class="lg2"><div><i style="background:#ffb02e"></i>Không sáp nhập</div><div><i style="background:#8fbcf5"></i>Sáp nhập</div></div></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="neighbors.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
